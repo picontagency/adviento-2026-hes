@@ -84,7 +84,7 @@ function candle(i,lit){const h=i==4?70:58,y=78-h,c=COL[i],on=i<lit;
  return `<svg viewBox="0 0 40 84"><rect x="10" y="${y}" width="20" height="${h}" rx="5" fill="${c}" opacity="${on?1:.35}" ${i==4?'stroke="#e0c9a6"':''}/>`+
  (on?`<ellipse cx="20" cy="${y-12}" rx="12" ry="15" fill="#fff2b3" opacity=".7"/><path d="M20 ${y-24}C28 ${y-12} 26 ${y-2} 20 ${y}C14 ${y-2} 12 ${y-12} 20 ${y-24}Z" fill="#ff9a1a"/><path d="M20 ${y-15}C24 ${y-9} 23 ${y-3} 20 ${y-2}C17 ${y-3} 16 ${y-9} 20 ${y-15}Z" fill="#fff3b0"/>`:'')+`</svg>`}
 function today(){const d=new Date();let k=0;W.forEach((w,i)=>{if(d>=new Date(w.start+'T00:00:00'))k=i});return k}
-function show(k){const w=W[k],nav=k==4;
+function show(k){const w=W[k],nav=k==4;try{history.replaceState(null,'','?semana='+(k+1))}catch(e){}
  document.getElementById('stops').innerHTML=W.map((x,i)=>`<button class="stop ${i==k?'on':''}" onclick="show(${i})" aria-label="${x.dom}">${candle(i,k+1)}<small>${['I','II','III','IV','Navidad'][i]}</small></button>`).join('');
  const fam=document.getElementById('fam');fam.style.display=nav?'none':'block';fam.style.left=(10+k*19.4)+'%';
  document.getElementById('tabs').innerHTML=W.map((x,i)=>`<button class="${i==k?'on':''}" onclick="show(${i})">${['I Domingo','II Domingo','III Domingo','IV Domingo','Navidad'][i]}</button>`).join('');
@@ -99,5 +99,5 @@ function show(k){const w=W[k],nav=k==4;
  <h3>Canto de las Hijas del Espíritu Santo</h3><div class="canto"><div><div class="t">${w.canto}</div><div class="a">${w.album}</div></div>
  <a class="btn alt" href="${w.sp}" target="_blank" rel="noopener">Escuchar en Spotify ›</a><a class="btn alt" href="${w.yt}" target="_blank" rel="noopener">Ver en YouTube ›</a></div>
  </div></article>`;}
-show(today());
+(function(){const q=new URLSearchParams(location.search).get('semana');const n=parseInt(q);show(n>=1&&n<=5?n-1:today());})();
 </script></body></html>
