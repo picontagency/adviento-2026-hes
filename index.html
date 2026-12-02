@@ -176,7 +176,7 @@ const REG_ON=false;function regOpen(){if(!REG_ON||!regDue()||regOpen.done)return
 function regClose(){document.getElementById('reg').classList.remove('on');if(regGet()!=='ok')regSet('no:'+Date.now())}
 async function regSend(e){e.preventDefault();const f=e.target,b=f.querySelector('.go');b.disabled=true;b.textContent='Enviando…';
  const d=Object.fromEntries(new FormData(f));d._subject='Nuevo registro · Vive el Adviento HES';d._template='table';d._captcha='false';d.origen='Micrositio Adviento 2026';d.fecha=new Date().toLocaleString('es-MX');
- try{const r=await fetch('https://formsubmit.co/ajax/chuchopicon@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
+ try{const r=await fetch('https://formsubmit.co/ajax/chuchopikon@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
   regSet('ok');document.getElementById('rgb').innerHTML='<div class="ok"><div class="k">¡GRACIAS!</div><h2>Ya caminamos juntos</h2><p>Muy pronto recibirás nuestras oraciones. Que el Espíritu Santo te acompañe en este Adviento.</p><button class="btn go" onclick="regClose()">Seguir leyendo ›</button></div>'}
  catch(x){b.disabled=false;b.textContent='Quiero recibirlas ›';alert('No pudimos enviar tus datos. Intenta de nuevo en un momento.')}
  return false}
