@@ -172,7 +172,7 @@ showH(histIdx());
 function regGet(){try{return localStorage.getItem('hesReg')}catch(e){return null}}
 function regSet(v){try{localStorage.setItem('hesReg',v)}catch(e){}}
 function regDue(){const v=regGet();if(!v)return true;if(v==='ok')return false;const t=parseInt(v.split(':')[1]||'0');return Date.now()-t>7*864e5}
-function regOpen(){if(!regDue()||regOpen.done)return;regOpen.done=1;document.getElementById('reg').classList.add('on')}
+const REG_ON=false;function regOpen(){if(!REG_ON||!regDue()||regOpen.done)return;regOpen.done=1;document.getElementById('reg').classList.add('on')}
 function regClose(){document.getElementById('reg').classList.remove('on');if(regGet()!=='ok')regSet('no:'+Date.now())}
 async function regSend(e){e.preventDefault();const f=e.target,b=f.querySelector('.go');b.disabled=true;b.textContent='Enviando…';
  const d=Object.fromEntries(new FormData(f));d._subject='Nuevo registro · Vive el Adviento HES';d._template='table';d._captcha='false';d.origen='Micrositio Adviento 2026';d.fecha=new Date().toLocaleString('es-MX');
