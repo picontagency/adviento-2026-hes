@@ -103,15 +103,20 @@ footer .fs{font-family:YT;font-size:34px}
 .rg .no{display:block;margin:10px auto 0;border:0;background:none;font:600 13px Pop;color:var(--vino);text-decoration:underline;cursor:pointer}
 .rg .ok{text-align:center;padding:10px 0}
 
-.ev{display:flex;align-items:center;gap:14px;margin:26px auto 6px;max-width:640px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#6c193b,#8a2c5c);color:#fff;text-decoration:none;box-shadow:0 10px 28px rgba(108,25,59,.25);font-family:inherit}
-.ev .ei{font-size:34px;line-height:1}
-.ev .et{flex:1;font-size:15px;line-height:1.4}.ev .et b{display:block;font-size:18px;color:var(--oro)}
-.ev .eg{background:var(--nar);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;white-space:nowrap;font-size:14px}
-.evf{position:fixed;left:14px;bottom:14px;z-index:40;display:none;align-items:center;gap:10px;max-width:calc(100% - 28px);padding:10px 12px 10px 16px;border-radius:999px;background:#fff;color:#6c193b;box-shadow:0 8px 24px rgba(30,4,22,.25);border:2px solid var(--nar);font-size:14px;line-height:1.3;text-decoration:none;font-family:inherit}
-.evf.on{display:flex;animation:evin .5s ease-out}.evf b{color:var(--nar)}
-.evf .x{border:0;background:#f4eaf6;color:#6c193b;width:26px;height:26px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
-@keyframes evin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.ev{display:flex;align-items:center;gap:18px;margin:30px auto 8px;max-width:760px;padding:26px 26px;border-radius:18px;background:linear-gradient(135deg,#6c193b,#8a2c5c);color:#fff;text-decoration:none;box-shadow:0 10px 28px rgba(108,25,59,.25);font-family:inherit}
+.ev .ei{font-size:52px;line-height:1}
+.ev .et{flex:1;font-size:18px;line-height:1.45}.ev .et b{display:block;font-size:24px;color:var(--oro)}
+.ev .eg{background:var(--nar);color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;white-space:nowrap;font-size:17px}
 @media(max-width:520px){.ev{flex-wrap:wrap}.ev .eg{width:100%;text-align:center}}
+.bub{position:fixed;top:86px;left:12px;z-index:40;width:118px;height:118px;display:none;animation:bubx 14s ease-in-out infinite alternate}
+.bub.on{display:block}
+.bub a{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:13px;line-height:1.15;padding:10px;background:radial-gradient(circle at 32% 28%,#ffd27a 0,#fa6f0b 45%,#6c193b 100%);box-shadow:0 10px 26px rgba(108,25,59,.35),inset 0 -6px 14px rgba(0,0,0,.18);animation:buby 2.6s ease-in-out infinite;font-family:inherit}
+.bub a span{font-size:24px;line-height:1;margin-bottom:3px}
+.bub a::after{content:"";position:absolute;top:14%;left:22%;width:26%;height:16%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(2px)}
+.bub .tx{position:absolute;top:-6px;right:-6px;width:32px;height:32px;border-radius:50%;border:2px solid #6c193b;background:#fff;font-size:16px;line-height:26px;cursor:pointer;padding:0;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+@keyframes bubx{0%{left:12px}50%{left:calc(100% - 130px)}100%{left:calc(50% - 59px)}}
+@keyframes buby{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.bub,.bub a{animation:none}}
 </style></head><body>
 <div class="hero"><div class="wrap"><header><div class="kick">ADVIENTO Y NAVIDAD 2026</div>
 <h1>Vive el Adviento<span>con las Hijas del Espíritu Santo</span></h1>
@@ -202,6 +207,6 @@ async function regSend(e){e.preventDefault();const f=e.target,b=f.querySelector(
 <p class="av">Responsable: Congregación de las Hijas del Espíritu Santo, A.R., Av. Patriotismo 36, Col. Escandón, Alcaldía Miguel Hidalgo, C.P. 11800, Ciudad de México. Usaremos tu nombre, correo y WhatsApp (no son datos sensibles) solo para enviarte oraciones, noticias e invitaciones. Puedes darte de baja cuando quieras. Consulta el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad integral</a>.</p>
 <button class="btn go" type="submit">Quiero recibirlas ›</button></form>
 <button class="no" onclick="regClose()">Ahora no, gracias</button></div></div></div>
-<div class="evf" id="evf"><a href="https://picontagency.github.io/eventos-hes/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">¿Te perdiste? 😉 <b>Da clic aquí</b> y conoce nuestros próximos eventos ›</a><button class="x" aria-label="Cerrar aviso" onclick="this.parentNode.classList.remove('on');try{sessionStorage.setItem('evx','1')}catch(e){}">×</button></div>
-<script>setTimeout(function(){try{if(sessionStorage.getItem('evx'))return}catch(e){}var e=document.getElementById('evf');if(e)e.classList.add('on')},6000);</script>
+<div class="bub" id="bub"><a href="https://picontagency.github.io/eventos-hes/" target="_blank" rel="noopener"><span>🧭</span>¿Te perdiste?<br>Próximos<br>eventos ›</a><button class="tx" aria-label="Quitar burbuja" title="Quitar" onclick="this.parentNode.classList.remove('on');try{sessionStorage.setItem('bubx','1')}catch(e){}">🗑</button></div>
+<script>setTimeout(function(){try{if(sessionStorage.getItem('bubx'))return}catch(e){}var e=document.getElementById('bub');if(e)e.classList.add('on')},5000);</script>
 </body></html>
