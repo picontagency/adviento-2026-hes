@@ -1,0 +1,70 @@
+name: Vigilancia de micrositios HES
+
+# Revisa cada hora que los micrositios de las Hijas del Espíritu Santo abran bien.
+# Si algo falla 3 veces seguidas, abre un aviso (issue) que llega por correo.
+# Cuando todo vuelve a funcionar, cierra el aviso solo. No cambia nada en ningún sitio.
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # cada hora, al minuto 17
+  workflow_dispatch:        # para correrlo a mano
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vigilancia
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Revisar micrositios
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          FALLAS=""
+          revisar () {
+            local nombre="$1" url="$2" texto="$3" codigo="000"
+            for intento in 1 2 3; do
+              cuerpo=$(curl -sL --max-time 40 -A "$UA" -o /tmp/pagina -w '%{http_code}' "$url" || echo "000")
+              codigo="$cuerpo"
+              if [ "$codigo" = "200" ] && grep -qiF "$texto" /tmp/pagina; then
+                echo "OK  $nombre"
+                return 0
+              fi
+              sleep 30
+            done
+            echo "FALLA  $nombre ($codigo)"
+            FALLAS="${FALLAS}- **${nombre}**: ${url} (código ${codigo}; no apareció «${texto}»)"$'\n'
+          }
+
+          revisar "Adviento (página en la web de las Hijas)" "https://hijasespiritusanto.org.mx/adviento/" "adviento-2026-hes.html"
+          revisar "Adviento (archivo del micrositio)" "https://hijasespiritusanto.org.mx/wp-content/uploads/2026/12/adviento-2026-hes.html" "Vive el Adviento"
+          revisar "Liga corta is.gd/AdvientoHES" "https://is.gd/AdvientoHES" "hijasespiritusanto.org.mx/adviento/"
+          revisar "Próximos eventos" "https://hijasespiritusanto.org.mx/proximos-eventos/" "Organizados por las Hijas del Esp"
+          revisar "QR de los llaveros" "https://hijasespiritusanto.org.mx/wp-content/uploads/2025/09/3almasagrario-11.jpg" "Organizados por las Hijas del Esp"
+          revisar "Portada (botones flotantes)" "https://hijasespiritusanto.org.mx/" "hes-dock"
+          revisar "eventoshes.org" "https://eventoshes.org/" "eventos"
+          revisar "Eventos (copia en GitHub)" "https://picontagency.github.io/eventos-hes/" "eventos"
+
+          TITULO="Micrositios HES: algo no abre"
+          ABIERTO=$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')
+          AHORA=$(TZ=America/Mexico_City date '+%d/%m/%Y %H:%M')
+
+          if [ -n "$FALLAS" ]; then
+            if [ -z "$ABIERTO" ]; then
+              printf 'Chucho, a las %s (hora de Querétaro) esto no abrió después de 3 intentos:\n\n%s\nLa vigilancia no cambió nada. Cuando vuelva a funcionar, este aviso se cierra solo.\n' "$AHORA" "$FALLAS" > /tmp/aviso.md
+              gh issue create --title "$TITULO" --body-file /tmp/aviso.md
+            else
+              echo "Ya hay un aviso abierto (#$ABIERTO); no se repite."
+            fi
+          elif [ -n "$ABIERTO" ]; then
+            gh issue close "$ABIERTO" --comment "Todo volvió a funcionar a las $AHORA (hora de Querétaro)."
+          fi
+          echo "Revisión terminada: $AHORA"
